@@ -1,10 +1,11 @@
 <?php
-$host = 'sql203.infinityfree.com';
-$db   = 'if0_43679152_leaderboard';
-$user = 'if0_43679152';
-$pass = 'PFVHRFkf51sQWoD';
+$host = 'mysql.railway.internal';
+$db   = 'railway';
+$user = 'root';
+$pass = 'XOpclntopZezIKuDyORPhCGEwAgUoJmr';
+$port = '3306';
 
-$dsn = "mysql:host=$host;dbname=$db;charset=utf8mb4";
+$dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -13,6 +14,6 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (\PDOException $e) {
-    die("Ошибка подключения к базе данных");
+    die("Ошибка подключения к базе данных: " . $e->getMessage());
 }
 ?>
