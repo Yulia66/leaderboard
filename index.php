@@ -13,7 +13,7 @@ $leaders = $stmt->fetchAll();
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         :root {
-            --card-bg: #14141e; /* Плотный темный цвет для карточек */
+            --card-bg: #14141e;
             --gold: #ffcc00;
             --silver: #c0c0c0;
             --bronze: #cd7f32;
@@ -24,13 +24,10 @@ $leaders = $stmt->fetchAll();
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: #0a0a0f;
-            
-            /* ВОЗВРАЩАЕМ СОЧНОСТЬ ФОНА (без темной пленки) */
             background-image: url('61c00ebe-4219-486c-a5c6-028bf988c608.png');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            
             color: var(--text-main);
             margin: 0;
             padding: 40px 20px;
@@ -39,17 +36,16 @@ $leaders = $stmt->fetchAll();
         }
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 850px;
         }
         .header {
             text-align: center;
             margin-bottom: 50px;
-            /* Добавил тень заголовку, чтобы он читался на любом фоне */
             text-shadow: 0 4px 15px rgba(0,0,0,0.9);
         }
         .header h1 {
             font-family: 'Press Start 2P', cursive;
-            font-size: 2rem;
+            font-size: 2.2rem;
             margin: 0;
             color: var(--gold);
             text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 204, 0, 0.6);
@@ -66,10 +62,10 @@ $leaders = $stmt->fetchAll();
         .leaderboard-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
         }
 
-        /* Карточка игрока теперь НЕПРОЗРАЧНАЯ */
+        /* Стиль обычной карточки */
         .player-card {
             display: flex;
             align-items: center;
@@ -79,30 +75,11 @@ $leaders = $stmt->fetchAll();
             position: relative;
             overflow: hidden;
             border: 2px solid rgba(255,255,255,0.1);
-            /* Глубокая тень, чтобы карточка выделялась на фоне */
             box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .player-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.9);
-        }
-
-        /* Топ-3 */
-        .player-card.rank-1 {
-            border-color: var(--gold);
-            background: linear-gradient(90deg, rgba(255, 204, 0, 0.15) 0%, var(--card-bg) 40%);
-        }
-        .player-card.rank-2 {
-            border-color: var(--silver);
-            background: linear-gradient(90deg, rgba(192, 192, 192, 0.15) 0%, var(--card-bg) 40%);
-        }
-        .player-card.rank-3 {
-            border-color: var(--bronze);
-            background: linear-gradient(90deg, rgba(205, 127, 50, 0.15) 0%, var(--card-bg) 40%);
-        }
-
-        /* Огромный номер по центру */
+        
+        /* Огромный номер/медаль на фоне */
         .rank-number {
             font-family: 'Montserrat', sans-serif;
             font-size: 4rem;
@@ -116,9 +93,6 @@ $leaders = $stmt->fetchAll();
             z-index: 0;
             pointer-events: none;
         }
-        .player-card.rank-1 .rank-number { color: rgba(255, 204, 0, 0.15); }
-        .player-card.rank-2 .rank-number { color: rgba(192, 192, 192, 0.15); }
-        .player-card.rank-3 .rank-number { color: rgba(205, 127, 50, 0.15); }
 
         .player-info {
             display: flex;
@@ -139,10 +113,6 @@ $leaders = $stmt->fetchAll();
             font-weight: 900;
             color: white;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-        }
-        .player-card.rank-1 .avatar {
-            background: linear-gradient(135deg, #ffcc00, #ff8800);
-            color: #000;
         }
         
         .name-container {
@@ -201,17 +171,78 @@ $leaders = $stmt->fetchAll();
             box-shadow: 0 0 15px rgba(123, 44, 191, 0.6);
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 60px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            border: 2px solid rgba(255,255,255,0.1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
+        /* =========================================
+           СТИЛИ ДЛЯ ТОП-3 ПОБЕДИТЕЛЕЙ (ЧТОБЫ БРОСАЛИСЬ В ГЛАЗА)
+           ========================================= */
 
+        /* Общие настройки для всех трех мест */
+        .player-card.rank-1, .player-card.rank-2, .player-card.rank-3 {
+            transform: scale(1.02); /* Чуть больше остальных */
+            z-index: 2;
+        }
+        
+        /* 1 МЕСТО - ЗОЛОТО */
+        .player-card.rank-1 {
+            border: 3px solid var(--gold);
+            background: linear-gradient(90deg, rgba(255, 204, 0, 0.2) 0%, var(--card-bg) 50%);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.4), 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .player-card.rank-1 .rank-number { 
+            font-size: 6rem; 
+            color: var(--gold); 
+            opacity: 0.3; 
+            font-style: normal; 
+        }
+        .player-card.rank-1 .avatar {
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+            transform: scale(1.1);
+        }
+        .player-card.rank-1 .player-name { font-size: 1.4rem; color: var(--gold); }
+        .player-card.rank-1 .score-value { font-size: 1.8rem; color: #fff; text-shadow: 0 0 15px var(--gold); }
+
+        /* 2 МЕСТО - СЕРЕБРО */
+        .player-card.rank-2 {
+            border: 3px solid var(--silver);
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.15) 0%, var(--card-bg) 50%);
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.3), 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .player-card.rank-2 .rank-number { 
+            font-size: 6rem; 
+            color: var(--silver); 
+            opacity: 0.3; 
+            font-style: normal; 
+        }
+        .player-card.rank-2 .avatar {
+            background: linear-gradient(135deg, #e0e0e0, #9e9e9e);
+            color: #000;
+            box-shadow: 0 0 15px rgba(192, 192, 192, 0.5);
+            transform: scale(1.05);
+        }
+        .player-card.rank-2 .player-name { color: var(--silver); }
+
+        /* 3 МЕСТО - БРОНЗА */
+        .player-card.rank-3 {
+            border: 3px solid var(--bronze);
+            background: linear-gradient(90deg, rgba(205, 127, 50, 0.15) 0%, var(--card-bg) 50%);
+            box-shadow: 0 0 20px rgba(205, 127, 50, 0.3), 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .player-card.rank-3 .rank-number { 
+            font-size: 6rem; 
+            color: var(--bronze); 
+            opacity: 0.3; 
+            font-style: normal; 
+        }
+        .player-card.rank-3 .avatar {
+            background: linear-gradient(135deg, #e67e22, #a04000);
+            color: #000;
+            box-shadow: 0 0 15px rgba(205, 127, 50, 0.5);
+            transform: scale(1.05);
+        }
+        .player-card.rank-3 .player-name { color: var(--bronze); }
+
+        /* Адаптив */
         @media (max-width: 600px) {
             .player-card { flex-direction: column; text-align: center; padding: 20px; }
             .player-info { flex-direction: column; margin-bottom: 15px; }
@@ -231,9 +262,16 @@ $leaders = $stmt->fetchAll();
         <div class="leaderboard-list">
             <?php if (count($leaders) > 0): ?>
                 <?php $rank = 1; foreach ($leaders as $row): ?>
+                    <?php 
+                        // Определяем, какую медаль или номер показать на фоне
+                        $rank_display = '#' . $rank;
+                        if ($rank == 1) $rank_display = '🥇';
+                        elseif ($rank == 2) $rank_display = '🥈';
+                        elseif ($rank == 3) $rank_display = '🥉';
+                    ?>
                     <div class="player-card <?= $rank <= 3 ? 'rank-'.$rank : '' ?>">
                         
-                        <div class="rank-number">#<?= $rank ?></div>
+                        <div class="rank-number"><?= $rank_display ?></div>
                         
                         <div class="player-info">
                             <div class="avatar"><?= strtoupper(substr($row['player_name'], 0, 1)) ?></div>
